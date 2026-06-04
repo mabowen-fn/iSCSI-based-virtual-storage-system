@@ -3,9 +3,14 @@ from pydantic import BaseModel
 from typing import Optional
 
 from virtualization.manager import VirtualizationManager
+from config.loader import ConfigManager, VolumeConfig, TargetConfig
+from scheduler.tasks import StorageScheduler, MonitoringService
 
 router = APIRouter()
 manager = VirtualizationManager()
+config_manager = ConfigManager()
+scheduler = StorageScheduler(manager)
+monitoring = MonitoringService(scheduler)
 
 
 class VolumeCreate(BaseModel):
@@ -116,3 +121,38 @@ def get_stats():
 @router.get("/health")
 def health_check():
     return {"status": "healthy"}
+
+
+@router.get("/monitoring/health")
+def get_health():
+    return monitoring.get_current_health()
+
+
+@router.get("/monitoring/metrics")
+def get_metrics():
+    return monitoring.get_metrics()
+
+
+@router.get("/monitoring/jobs")
+def get_scheduled_jobs():
+    return monitoring.get_scheduled_jobs()
+
+
+@router.post("/config/reload")
+def reload_config():
+    try:
+        config_manager.reload()
+        return {"status": "config reloaded"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.get("/config/storage")
+def get_storage_config():
+    config = config_manager.storage_config
+    return {
+        "pools": [{"name": p.name, "size_gb": p.size_gb} for p in config.pools],
+        "volumes": [{"name": v.name, "size_gb": v.size_gb, "pool": v.pool} for v in config.volumes],
+        "targets": [{"name": t.name, "iqn": t.iqn, "volume": t.volume} for t in config.targets],
+    }
+

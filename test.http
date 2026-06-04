@@ -1,0 +1,80 @@
+@baseUrl = http://localhost:8000
+
+### Health check
+GET {{baseUrl}}/health
+
+### Get system stats
+GET {{baseUrl}}/stats
+
+### List volumes (empty)
+GET {{baseUrl}}/volumes
+
+### Create volume 1 (100MB)
+POST {{baseUrl}}/volumes
+Content-Type: application/json
+
+{
+  "name": "volume-01",
+  "size_bytes": 104857600,
+  "thin_provisioned": true
+}
+
+### Create volume 2 (50MB)
+POST {{baseUrl}}/volumes
+Content-Type: application/json
+
+{
+  "name": "volume-02",
+  "size_bytes": 52428800,
+  "thin_provisioned": true
+}
+
+### List volumes
+GET {{baseUrl}}/volumes
+
+### Get volume 1 details
+GET {{baseUrl}}/volumes
+
+### Create snapshot of volume 1
+POST {{baseUrl}}/snapshots
+Content-Type: application/json
+
+{
+  "volume_id": "5ea12148",
+  "name": "snap-01-backup"
+}
+
+### List snapshots of volume 1
+GET {{baseUrl}}/volumes/5ea12148/snapshots
+
+### Create target for volume 1
+POST {{baseUrl}}/targets
+Content-Type: application/json
+
+{
+  "volume_id": "5ea12148",
+  "iqn": "iqn.2026.local.storage:volume-01",
+  "port": 3260
+}
+
+### List targets
+GET {{baseUrl}}/targets
+
+### Create target for volume 2
+POST {{baseUrl}}/targets
+Content-Type: application/json
+
+{
+  "volume_id": "volume-02",
+  "port": 3261
+}
+
+### Get system stats (after creation)
+GET {{baseUrl}}/stats
+
+### List all snapshots
+GET {{baseUrl}}/volumes/5ea12148/snapshots
+
+### Delete volume
+DELETE {{baseUrl}}/volumes/5ea12148
+

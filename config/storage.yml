@@ -1,0 +1,6 @@
+pool:
+  name: main
+  thin_provisioning: true
+
+storage:
+  path: data/volumes

@@ -1,0 +1,45 @@
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+DATA_DIR = ROOT_DIR / "data"
+
+METADATA_DB = DATA_DIR / "metadata.db"
+
+BLOCK_SIZE = 4096
+
+DEFAULT_POOL = "main"
+
+TARGET_PREFIX = "iqn.2026.local.storage"
+
+SCSI_COMMANDS = {
+    0x00: "TEST_UNIT_READY",
+    0x12: "INQUIRY",
+    0x1A: "MODE_SENSE",
+    0x25: "READ_CAPACITY",
+    0x28: "READ_10",
+    0x2A: "WRITE_10",
+    0xA0: "REPORT_LUNS",
+}
+
+ISCSI_OPCODES = {
+    0x00: "NOP_OUT",
+    0x04: "TASK_MGT_FUNC",
+    0x10: "SCSI_CMD",
+    0x11: "SCSI_RESPONSE",
+    0x12: "TASK_MGT_RESPONSE",
+    0x18: "LOGIN_REQUEST",
+    0x19: "LOGIN_RESPONSE",
+    0x20: "TEXT_REQUEST",
+    0x21: "TEXT_RESPONSE",
+    0x26: "LOGOUT_REQUEST",
+    0x27: "LOGOUT_RESPONSE",
+    0x80: "NOP_IN",
+    0x81: "SCSI_DATA_IN",
+    0xA1: "ASYNC_MESSAGE",
+}
+
+ISCSI_LOGIN_STATUS_SUCCESS = 0
+ISCSI_LOGIN_STATUS_REDIRECT = 1
+ISCSI_LOGIN_STATUS_INIT_ERR = 2
+ISCSI_LOGIN_STATUS_AUTH_FAILED = 3
